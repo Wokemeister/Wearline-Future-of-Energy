@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Future of Energy</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f4;--card:#fff;--tx:#17211b;--mu:#5d6b62;--ac:#1d7a4d;--bd:#dfe4dd;--c1:#2f6f9f;--c2:#d9902f;--c3:#c4553d;--c4:#7a6aa8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#18211c;--tx:#e8efe9;--mu:#9bab9f;--ac:#4cc58a;--bd:#2a362e;--c1:#5aa6d8;--c2:#e8aa55;--c3:#e07a63;--c4:#a395d4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101613;--card:#18211c;--tx:#e8efe9;--mu:#9bab9f;--ac:#4cc58a;--bd:#2a362e;--c1:#5aa6d8;--c2:#e8aa55;--c3:#e07a63;--c4:#a395d4;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 8px}
+h1{margin:0;font-size:24px;letter-spacing:-.5px}
+header p{margin:2px 0 0;color:var(--mu);font-size:13px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--bd)}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{padding:14px 12px 40px;max-width:900px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 6px;font-size:20px}h3{margin:0 0 8px;font-size:15px}
+.mu{color:var(--mu);font-size:13px}
+.big{font-size:30px;font-weight:700;color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.row .l{width:104px;flex:none}.row .v{width:62px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:12px;background:var(--bd);border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-weight:600;cursor:pointer}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);margin-right:4px}
+.leg span{font-size:12px;margin-right:10px;color:var(--mu)}.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.rk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.rk .n{width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;font-size:13px}
+.rk .t{flex:1;min-width:0}.rk .s{font-weight:700;font-variant-numeric:tabular-nums}
+ul{margin:6px 0;padding-left:18px}li{margin:3px 0}
+.note{font-size:12px;color:var(--mu)}
+</style></head><body>
+<header><h1>⚡ Future of Energy</h1><p>50-year cost and environmental comparison of every major energy source</p></header>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+// [name, capex, O&M, fuel, rebuild/repair/decommission (SEK/kWh over 50y), climate, air, land/water, waste (0-100, 100=worst), gCO2e/kWh, tag, description, 50-year rebuild assumption, pro, con]
+const D=[
+["Coal",.30,.18,.40,.12,100,100,50,70,820,"Dispatchable","Burns coal in steam plants. Cheap fuel but the highest climate and air-pollution burden of any source.","Boiler and turbine overhauls every ~15 years plus ash-pond cleanup and decommissioning.","Firm power, huge existing fleet","Highest CO₂, air pollution, ash waste"],
+["Natural gas (CCGT)",.12,.10,.55,.05,50,25,20,10,490,"Dispatchable","Combined-cycle turbines burning natural gas. Flexible and quick to build, but fuel price and methane leaks matter.","Turbine hot-section replacement every ~8 years and one full plant rebuild around year 30.","Flexible, low capex, half the CO₂ of coal","Fuel price risk, methane leakage"],
+["Oil",.15,.15,1.10,.06,85,80,40,30,720,"Dispatchable","Oil-fired generation, now mostly peaking and island grids. Fuel dominates cost.","Engine and boiler overhauls, tank maintenance, site cleanup.","Easy to store and ramp","Very expensive fuel, high emissions"],
+["Nuclear (large fission)",.50,.28,.10,.17,1.2,2,8,35,12,"Dispatchable","Large light-water reactors. Very low emissions, 60–80 year lifespans, high up-front cost and long-lived waste.","Steam generator and major component replacement, life extension work, decommissioning fund.","Lowest CO₂ with firm output, tiny land use","High capex, long build times, waste"],
+["Small modular reactors (SMR)",.65,.30,.14,.20,1.5,2,6,35,13,"Dispatchable","Factory-built reactors of 50–300 MW. Promise faster, standardised builds; costs are still unproven at scale.","Module replacement or refuelling swaps, decommissioning; first-of-kind costs assumed.","Shorter builds, siting flexibility","Costs unproven, waste still exists"],
+["Hydropower",.30,.10,0,.15,3,3,60,5,24,"Dispatchable","Dams and run-of-river plants. Cheap, long-lived and storable, but reshape rivers and ecosystems.","Turbine refurbishment every ~40 years, dam safety work, sediment management.","Cheapest firm clean power, storage","Ecosystem impact, few sites left"],
+["Onshore wind",.20,.15,0,.20,1.2,1,15,10,11,"Intermittent","Land-based turbines. Among the cheapest new power; output varies with weather.","Turbines repowered about once around year 25; foundations reused; blades recycled.","Very cheap, low emissions","Variable output, visual and noise impact"],
+["Offshore wind",.40,.30,0,.30,1.3,1,15,10,12,"Intermittent","Sea-based turbines with higher, steadier winds. Costlier to build and maintain.","Repowering at year 25–30, subsea cable and foundation maintenance.","High capacity factor, large scale","High capex and maintenance at sea"],
+["Solar PV",.20,.08,0,.12,4,2,25,25,41,"Intermittent","Photovoltaic panels from rooftops to utility farms. Cheapest new electricity in many regions.","Inverters replaced every ~12 years; panels replaced once around year 30.","Lowest cost, modular, fast to build","Night-time gap, panel recycling"],
+["Concentrated solar (CSP)",.55,.30,0,.25,3,2,35,8,28,"Dispatchable (storage)","Mirrors heat salt or oil to drive turbines, with built-in heat storage for evening power.","Mirror and receiver replacement, salt loop maintenance, turbine overhauls.","Built-in storage, firm evening power","Needs desert sun, high cost, water use"],
+["Geothermal",.35,.25,0,.20,4,4,10,8,38,"Dispatchable","Heat from deep underground drives turbines or heats buildings. Steady 24/7 output.","Wells redrilled every ~20–25 years; turbine overhauls.","Steady baseload, small footprint","Location-limited, drilling risk"],
+["Biomass",.25,.25,.50,.10,15,60,70,20,230,"Dispatchable","Burns wood, crops or waste. Can be low-carbon if sustainably sourced; emits air pollutants and needs land.","Boiler overhauls and fuel-handling replacement.","Uses waste, firm power","Land use, particulates, fuel supply"],
+["Wave and tidal",.90,.60,0,.50,3,1,15,5,20,"Intermittent (predictable)","Marine turbines and wave converters. Very predictable tides but still early and expensive.","Harsh sea conditions mean frequent device replacement and mooring repair.","Predictable, huge resource","Very high cost, corrosion, immature"],
+["Green hydrogen power",.30,.20,1.30,.15,6,5,30,15,60,"Dispatchable","Hydrogen from electrolysis burned or used in fuel cells. Mostly valuable as seasonal storage; efficiency losses are large.","Electrolyser stacks replaced every ~10 years, turbine or fuel-cell upgrades.","Long-term storage, no CO₂ at use","~60–70% energy loss, high cost"],
+["Fusion (experimental)",1.20,.50,.02,.40,1,1,5,15,6,"Not yet commercial","Fuses hydrogen isotopes like the Sun. No long-lived waste in principle, but no plant has delivered net electricity yet. Costs here are projections.","Plasma-facing walls and blankets replaced every few years; superconducting magnet upkeep.","Abundant fuel, no meltdown risk, little waste","Unproven, very high projected cost"]
+];
+const S=D.map(d=>{const t=d[1]+d[2]+d[3]+d[4];const env=d[5]*.4+d[6]*.25+d[7]*.2+d[8]*.15;return{n:d[0],cx:d[1],om:d[2],fu:d[3],rb:d[4],cl:d[5],ai:d[6],la:d[7],wa:d[8],g:d[9],tag:d[10],ds:d[11],rn:d[12],pr:d[13],cn:d[14],t,env}});
+const maxC=Math.max(...S.map(s=>s.t));
+// per 1 GW average output (8.76 TWh/yr): [built footprint km2, total affected area km2, affected volume million m3]
+const GEO=[[2,15,80],[.5,3,2],[.5,4,2],[1,3,2],[.5,2,1.5],[10,250,2000],[4,200,.8],[3,120,1.5],[80,80,.5],[40,40,.5],[1.5,3,20],[1,1500,5],[1,20,.3],[250,250,3],[.3,.5,1]];
+S.forEach((s,i)=>{[s.fp,s.af,s.vo]=GEO[i]});
+const fn=x=>x.toLocaleString('en-US');
+const lb=(l,v,mx,u,c)=>`<div class="row"><span class="l" style="width:120px">${l}</span><div class="bar"><i style="width:${Math.log10(v+1)/Math.log10(mx+1)*100}%;background:${c}"></i></div><span class="v" style="width:90px">${fn(v)} ${u}</span></div>`;
+const mxA=Math.max(...GEO.map(g=>g[1])),mxV=Math.max(...GEO.map(g=>g[2]));
+const f2=x=>x.toFixed(2),p=x=>(x<10?x.toFixed(1):Math.round(x))+"%";
+const COL=["var(--c1)","var(--c2)","var(--c3)","var(--c4)"],LAB=["Construction","Operation and maintenance","Fuel","Repair, rebuild, decommissioning"];
+const leg=`<div class="leg">${LAB.map((l,i)=>`<span><b style="background:${COL[i]}"></b>${l}</span>`).join("")}</div>`;
+const stack=s=>{const a=[s.cx,s.om,s.fu,s.rb];return`<div class="bar" style="width:100%">${a.map((v,i)=>`<i style="width:${v/maxC*100}%;background:${COL[i]}"></i>`).join("")}</div>`};
+const bar=(l,v,c)=>`<div class="row"><span class="l">${l}</span><div class="bar"><i style="width:${v}%;background:${c}"></i></div><span class="v">${p(v)}</span></div>`;
+let tabs=["Summary","Ranking",...S.map(s=>s.n)],cur=0,w=50,sortK="t",sortD=1;
+function nav(){document.getElementById("nav").innerHTML=tabs.map((t,i)=>`<button class="${i==cur?"on":""}" onclick="go(${i})">${t}</button>`).join("")}
+function go(i){cur=i;nav();render();scrollTo(0,0);document.querySelector("nav .on").scrollIntoView({inline:"center",block:"nearest"})}
+function summary(){
+const rows=[...S].sort((a,b)=>(a[sortK]>b[sortK]?1:-1)*sortD);
+return`<div class="card"><h2>Overview</h2><p class="mu">Cost is the full 50-year levelised cost in SEK per kWh, including construction, operation, fuel, repairs, rebuilds and decommissioning. Environmental impact is a lifecycle index in percent, where 100% is the worst possible score.</p>
+<div class="grid"><div><div class="mu">Cheapest</div><div class="big">${f2(Math.min(...S.map(s=>s.t)))}</div><div class="mu">SEK/kWh · ${[...S].sort((a,b)=>a.t-b.t)[0].n}</div></div>
+<div><div class="mu">Lowest impact</div><div class="big">${p(Math.min(...S.map(s=>s.env)))}</div><div class="mu">${[...S].sort((a,b)=>a.env-b.env)[0].n}</div></div></div></div>
+<div class="card"><h3>Cost per kWh over 50 years (SEK)</h3>${leg}${S.map(s=>`<div class="row"><span class="l" style="width:120px">${s.n.split(" (")[0]}</span>${stack(s)}<span class="v">${f2(s.t)}</span></div>`).join("")}</div>
+<div class="card"><h3>All sources (tap a header to sort)</h3><div class="tw"><table><tr>${[["n","Source"],["t","SEK/kWh"],["env","Impact %"],["g","gCO₂/kWh"],["fp","Built area km²"],["af","Affected area km²"],["vo","Volume Mm³"]].map(([k,l])=>`<th onclick="sortK='${k}';sortD=sortK=='${k}'&&sortD==1&&this.dataset.x?-1:1;srt('${k}')">${l}</th>`).join("")}<th>Type</th></tr>
+${rows.map(s=>`<tr><td>${s.n}</td><td>${f2(s.t)}</td><td>${p(s.env)}</td><td>${s.g}</td><td>${fn(s.fp)}</td><td>${fn(s.af)}</td><td>${fn(s.vo)}</td><td>${s.tag}</td></tr>`).join("")}</table></div></div>
+<div class="card"><h3>How the numbers work</h3><ul class="note"><li><b>Impact index</b> = climate 40% + air pollution and health 25% + land, water and ecosystems 20% + waste 15%. Each part is scored 0–100% against the worst source.</li><li><b>Costs</b> are rounded estimates for new-build Western projects, converted at about 10 SEK per USD, and averaged over 50 years including replacement of parts that wear out sooner than the plant itself.</li><li><b>Area and volume</b> are shown for a supply of 1 GW average output (8.76 TWh per year), so sources compare fairly. <i>Built area</i> is what is physically covered by plant, panels, dams and foundations. <i>Affected area</i> adds reservoirs, spacing between turbines, mining and fuel-growing land. <i>Volume</i> (million m³) covers structures, excavation, mine spoil and reservoir water. Rough estimates; ranges are wide.</li><li>Carbon taxes, subsidies, grid connection and backup or storage for intermittent sources are <b>not</b> included. Real costs vary strongly by country and site.</li></ul></div>`}
+function srt(k){sortK=k;sortD=(k=="n")?1:1;render()}
+function ranking(){
+const r=S.map(s=>({...s,sc:w/100*(s.t/maxC*100)+(1-w/100)*s.env})).sort((a,b)=>a.sc-b.sc);
+return`<div class="card"><h2>Ranking</h2><p class="mu">Rank 1 is best. Drag the slider to choose what matters more. Score = weighted mix of relative cost and environmental impact (lower is better).</p>
+<div class="row" style="justify-content:space-between"><span>🌿 Environment ${100-w}%</span><span>💰 Cost ${w}%</span></div>
+<input type="range" min="0" max="100" value="${w}" oninput="w=+this.value;render()"></div>
+<div class="card">${r.map((s,i)=>`<div class="rk" onclick="go(${tabs.indexOf(s.n)})"><div class="n">${i+1}</div><div class="t"><b>${s.n}</b><div class="mu">${f2(s.t)} SEK/kWh · ${p(s.env)} impact · ${s.tag}</div></div><div class="s">${s.sc.toFixed(1)}</div></div>`).join("")}
+<p class="note">Intermittent sources (solar, wind, wave) need storage or backup not counted here. Fusion is a projection. Tap a row to open its tab.</p></div>`}
+const FUS=`<div class="card"><h3>🔬 Latest fusion news (as of December 2026)</h3><ul>
+<li><b>EU fusion strategy:</b> the European Union launched its fusion energy strategy on 4 December 2026.</li>
+<li><b>SPARC:</b> Commonwealth Fusion Systems reported its SPARC tokamak almost 80% complete in August 2026, with a net-energy (Q&gt;1) demonstration targeted for 2027.</li>
+<li><b>ARC power plant:</b> CFS targets a 400 MW commercial plant in Virginia in the early 2030s and has raised about $3 billion plus a further $1 billion round.</li>
+<li><b>NIF records:</b> the US National Ignition Facility has repeatedly produced more fusion energy than its lasers delivered, with a 2025 shot yielding 8.6 MJ from about 2.1 MJ.</li>
+<li><b>ITER:</b> still being assembled in France, aiming to run in the mid-2030s. A new Swiss plasma model suggests ITER has heating power to spare while SPARC is marginal.</li>
+<li><b>US policy:</b> the Department of Energy published a strategy aiming at commercial fusion in the 2030s.</li></ul>
+<p class="note">The 50-year cost here is a projection: early plants will probably cost far more than mature ones. Fusion will not change the 2030 energy picture, but it could matter after 2040.</p></div>`;
+function src(s){
+const rk=[...S].sort((a,b)=>a.t-b.t).findIndex(x=>x===s)+1,re=[...S].sort((a,b)=>a.env-b.env).findIndex(x=>x===s)+1;
+return`<div class="card"><h2>${s.n}</h2><span class="tag">${s.tag}</span><p>${s.ds}</p>
+<div class="grid"><div><div class="mu">50-year cost</div><div class="big">${f2(s.t)}</div><div class="mu">SEK/kWh · #${rk} cheapest</div></div>
+<div><div class="mu">Environmental impact</div><div class="big">${p(s.env)}</div><div class="mu">#${re} cleanest · ${s.g} gCO₂e/kWh</div></div></div></div>
+<div class="card"><h3>Cost breakdown (SEK/kWh)</h3>${leg}<div style="margin:10px 0">${stack(s)}</div>
+${[s.cx,s.om,s.fu,s.rb].map((v,i)=>`<div class="row"><span class="l" style="width:200px"><b style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${COL[i]};margin-right:6px"></b>${LAB[i]}</span><span class="v" style="width:auto;margin-left:auto">${f2(v)} (${Math.round(v/s.t*100)}%)</span></div>`).join("")}
+<p class="note"><b>Rebuild assumption:</b> ${s.rn}</p></div>
+<div class="card"><h3>Environmental impact (100% = worst)</h3>${bar("Climate (40%)",s.cl,"var(--c3)")}${bar("Air and health (25%)",s.ai,"var(--c2)")}${bar("Land and water (20%)",s.la,"var(--c1)")}${bar("Waste (15%)",s.wa,"var(--c4)")}${bar("<b>Total index</b>",s.env,"var(--ac)")}</div>
+<div class="card"><h3>Area and volume affected (per 1 GW average output)</h3><div class="grid"><div><div class="mu">Built area</div><div class="big">${fn(s.fp)}</div><div class="mu">km²</div></div><div><div class="mu">Affected area</div><div class="big">${fn(s.af)}</div><div class="mu">km²</div></div></div>${lb("Affected area",s.af,mxA,"km²","var(--c1)")}${lb("Volume",s.vo,mxV,"Mm³","var(--c4)")}<p class="note">Bars use a log scale because sources differ by up to 1000×. Mm³ = million cubic metres. Compare: 1 km² ≈ 140 football pitches.</p></div>
+<div class="card"><h3>Strengths and weaknesses</h3><ul><li>👍 ${s.pr}</li><li>👎 ${s.cn}</li></ul></div>${s.n.startsWith("Fusion")?FUS:""}`}
+function render(){const m=document.getElementById("main");m.innerHTML=cur==0?summary():cur==1?ranking():src(S[cur-2])}
+nav();render();
+</script></body></html>
